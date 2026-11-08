@@ -28,19 +28,8 @@ load_zshd () {
 
 ### Platform-Specific Configuration
 
-**Entry Point**: `~/.zshrc` uses chezmoi templating to conditionally load platform-specific configurations:
+**Entry Point**: `~/.zshrc` is a single file for all platforms. It finds `brew` in `/opt/homebrew`, `/usr/local` or `/home/linuxbrew/.linuxbrew`, runs `brew shellenv`, and puts `$HOMEBREW_PREFIX/{bin,sbin}` at the front of `PATH`. Without Homebrew, `/usr/local` comes first.
 
-```zsh
-{{- if and (eq .chezmoi.os "darwin") (eq .chezmoi.arch "arm64") -}}
-{{   include ".zshrc_m1" }}
-{{- else -}}
-{{   include ".zshrc_linux" }}
-{{- end -}}
-```
-
-**Platform Differences**:
-- **ARM64 Mac**: Prioritizes `/opt/homebrew` paths, includes `$HOME/.local/bin`
-- **Linux/x86**: Uses traditional `/usr/local` paths, includes `$HOME/.local/bin`
 - **Unified PATH Management**: Consolidated logic with proper deduplication
 
 ## Shell Options Configuration
@@ -250,9 +239,6 @@ alias diff='diff --exclude ".svn" -up'  # Better diff defaults
 
 ### Platform-Specific Aliases
 
-**Homebrew Environment** (`~/.zsh/m1brew.zsh`):
-- Exports `brew shellenv` variables for `/opt/homebrew` without reordering `PATH`
-
 **SSH Management**:
 ```zsh
 alias fixsshtmux="export SSH_AUTH_SOCK=$HOME/.ssh/ssh_auth_sock"
@@ -272,7 +258,7 @@ alias ce='chezmoi edit --apply'      # Edit and apply in one command
 
 ### FZF Integration
 
-fzf is loaded inline in platform-specific zshrc files (`.zshrc_m1`, `.zshrc_linux`) after other key bindings:
+fzf is loaded inline in `~/.zshrc` after other key bindings:
 
 ```zsh
 if command -v fzf >/dev/null 2>&1; then
@@ -299,6 +285,16 @@ fi
 # Directory environment
 if [ -x "$(command -v direnv)" ]; then
     eval "$(direnv hook zsh)"
+fi
+
+# Ruby version management (RVM)
+if [[ -s "$HOME/.rvm/scripts/rvm" ]]; then
+    . "$HOME/.rvm/scripts/rvm"
+fi
+
+# Ruby version management (rbenv)
+if [ -x "$(command -v rbenv)" ]; then
+    eval "$(rbenv init - --no-rehash zsh)"
 fi
 
 # ASDF version manager
@@ -381,12 +377,11 @@ esac
 ├── history.zsh            # History configuration
 ├── keys.zsh               # Key bindings and terminal detection
 ├── locale.zsh             # Internationalization settings
-├── m1brew.zsh             # Homebrew environment
 ├── options.zsh            # Core Zsh options
 ├── prompt.zsh             # Prompt and VCS integration
 └── x.zsh                  # Terminal integration
 
-~/.zshrc                   # Platform-conditional entry point
+~/.zshrc                   # Entry point, PATH and Homebrew setup
 ~/.alias                   # Command aliases and functions
 ```
 

@@ -29,7 +29,6 @@ tmp/
 
 {{ if or (ne .chezmoi.os "darwin") (ne .chezmoi.arch "arm64") -}}
 .config/nvim/lua/m1.lua
-.zsh/m1brew.zsh
 {{- end }}
 
 {{ if eq .category "server" -}}
