@@ -250,10 +250,8 @@ alias diff='diff --exclude ".svn" -up'  # Better diff defaults
 
 ### Platform-Specific Aliases
 
-**Homebrew Management** (`~/.zsh/m1brew.zsh`):
-- Platform-aware `brew` alias pointing to the correct Homebrew installation
-- ARM64: `/opt/homebrew/bin/brew`
-- x86_64: `/usr/local/bin/brew`
+**Homebrew Environment** (`~/.zsh/m1brew.zsh`):
+- Exports `brew shellenv` variables for `/opt/homebrew` without reordering `PATH`
 
 **SSH Management**:
 ```zsh
@@ -303,19 +301,9 @@ if [ -x "$(command -v direnv)" ]; then
     eval "$(direnv hook zsh)"
 fi
 
-# Ruby version management (RVM)
-if [[ -s "$HOME/.rvm/scripts/rvm" ]]; then
-    . "$HOME/.rvm/scripts/rvm"
-fi
-
-# Ruby version management (rbenv)
-if [ -x "$(command -v rbenv)" ]; then
-    eval "$(rbenv init - --no-rehash zsh)"
-fi
-
 # ASDF version manager
 if [ -x "$(command -v asdf)" ]; then
-    . $(brew --prefix asdf)/asdf.sh
+    path=("${ASDF_DATA_DIR:-$HOME/.asdf}/shims" $path)
 fi
 ```
 
@@ -393,7 +381,7 @@ esac
 ├── history.zsh            # History configuration
 ├── keys.zsh               # Key bindings and terminal detection
 ├── locale.zsh             # Internationalization settings
-├── m1brew.zsh             # Homebrew platform handling
+├── m1brew.zsh             # Homebrew environment
 ├── options.zsh            # Core Zsh options
 ├── prompt.zsh             # Prompt and VCS integration
 └── x.zsh                  # Terminal integration

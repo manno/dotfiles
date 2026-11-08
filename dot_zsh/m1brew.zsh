@@ -1,9 +1,8 @@
-if [ "$(arch)" = "arm64" ]; then
-  eval $(/opt/homebrew/bin/brew shellenv)
-  alias brew=/opt/homebrew/bin/brew
+[ -x /opt/homebrew/bin/brew ] || return 0
 
-else
-  eval $(/usr/local/bin/brew shellenv)
-  alias brew=/usr/local/bin/brew
-fi
-
+# brew shellenv prepends its bin dirs; keep the order already set up
+# so asdf shims from ext.zsh stay ahead of Homebrew
+_path=($path)
+eval $(/opt/homebrew/bin/brew shellenv)
+path=($_path $path)
+unset _path
