@@ -66,7 +66,7 @@ return {
   {
     'milanglacier/minuet-ai.nvim',
     branch = "main",
-    commit = "50bf63b031c0391e926fdf0b3d044d37846e6e34",
+    commit = "77d93ae9a84246be5b368251952cd03278dc557d",
     dependencies = { "nvim-lua/plenary.nvim" },
     config = function()
       require('minuet').setup {

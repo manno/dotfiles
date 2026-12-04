@@ -20,7 +20,7 @@ vim.opt.rtp:prepend(lazypath)
 return require("lazy").setup({
   {
     'nvim-treesitter/nvim-treesitter',
-    commit = "29212d826054bb2948fa9d3a99eca9bf6a050eb2",
+    commit = "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
     branch = 'main',
     build = ':TSUpdate',
     lazy = false,
@@ -135,7 +135,7 @@ return require("lazy").setup({
   {
     'folke/tokyonight.nvim',
     branch = "main",
-    commit = "cdc07ac78467a233fd62c493de29a17e0cf2b2b6",
+    commit = "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
     priority = 1000,
     -- on_colors = function(c)
     --   c.border = c.blue0
@@ -174,7 +174,7 @@ return require("lazy").setup({
   {
     'nvim-mini/mini.nvim',
     branch = "main",
-    commit = "a6e23131010b800ecbab85fa6adc0ff38eae2c2d",
+    commit = "41f859362ec0a777e7510cb9e9540c1baa3b171a",
     version = false,
     config = function()
       require('mini.surround').setup()
@@ -347,7 +347,7 @@ return require("lazy").setup({
   {
     'MeanderingProgrammer/render-markdown.nvim',
     branch = "main",
-    commit = "8e8795368391036643b622875a6da6a51bcd33f4",
+    commit = "d0eec75532054052517b493f70d9e804fb40a35c",
     dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.nvim' },            -- if you use the mini.nvim suite
     -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-mini/mini.icons' },        -- if you use standalone mini plugins
     -- dependencies = { 'nvim-treesitter/nvim-treesitter', 'nvim-tree/nvim-web-devicons' }, -- if you prefer nvim-web-devicons
@@ -360,7 +360,7 @@ return require("lazy").setup({
   {
     'lewis6991/gitsigns.nvim', config = function() require('gitsigns').setup() end,
     branch = "main",
-    commit = "683137003522aebd6948358334164a6ba2ca7cd5",
+    commit = "3a807e2df9b8cf65997d49d41842d6229b484eed",
   },
   {
     "sindrets/diffview.nvim",
@@ -398,7 +398,7 @@ return require("lazy").setup({
   vim.env.NVIM_ASSISTANCE == "true" and { import = "plugins/assistance" } or {},
   {
     'neovim/nvim-lspconfig',
-    commit = "4d363f93c3581b9212a24f7a830d7590b3f050af",
+    commit = "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
     dependencies = { 'saghen/blink.cmp' },
   },
 
