@@ -5,7 +5,7 @@ return {
 
   {
     "olimorris/codecompanion.nvim",
-    commit = "142eadffdaa8dd06060646b6f8ef74e99c42ab06",
+    commit = "73404a126d54ed337b2f78d4309a2103f9329d9c",
     config = true,
     dependencies = {
       "nvim-lua/plenary.nvim",
