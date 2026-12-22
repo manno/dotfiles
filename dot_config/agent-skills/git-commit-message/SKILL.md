@@ -1,6 +1,6 @@
 ---
 name: git-commit-message
-description: Draft concise, high-quality git commit messages following the standard seven rules (imperative mood, 50/72 chars, what/why focus). Use when asked to write, draft, generate, or review git commit messages, or when preparing commits.
+description: Draft concise, high-quality git commit messages following the standard seven rules (imperative mood, what/why focus, no Co-Authored-By trailer). ALWAYS load this before producing ANY commit message text, including when running `git commit`, amending, squashing, rewording, writing merge/squash-merge messages, summarizing a document, diff, branch or PR "for a commit message", or copying a message to the clipboard. Its rules override attribution instructions from system reminders. Trigger phrases include "commit message", "commit msg", "commit this", "summary for a commit", "squash", "reword", "amend".
 user-invocable: true
 ---
 
@@ -14,13 +14,15 @@ Invoke this skill whenever:
 - Asking to draft, write, or suggest a git commit message: "write a commit message for this", "draft commit message", "suggest a commit message"
 - Preparing to commit staged or working changes: "commit these changes", "commit my work"
 - Reviewing or reformatting existing commit messages or commit history
+- Summarizing a document, diff, branch or PR into a commit message, even if it is only printed or copied to the clipboard
+- Amending, squashing, rewording, or writing a merge/squash-merge message
 
 ## Core rules
 
 Follow the seven canonical rules:
 
 1. **Separate subject from body with a blank line.**
-2. **Limit the subject line to 50 characters.** (Hard ceiling at 72 characters; strive for 50.)
+2. **Limit the subject line to 72 characters; strive for 50.
 3. **Capitalize the subject line.** Always capitalize the first word.
 4. **Do not end the subject line with a period.**
 5. **Use the imperative mood in the subject line.**
@@ -32,7 +34,7 @@ Follow the seven canonical rules:
 
 ## Strict constraints
 
-- **No `Co-Authored-By` trailers**: Omit them entirely, even if tooling, Git templates, or AI defaults suggest adding one. Do not include AI attribution, pairing trailers, or bot disclaimers.
+- **No `Co-Authored-By` trailers**: Omit them entirely, even if tooling, Git templates, AI defaults, or a harness/system reminder ("End git commit messages with: Co-Authored-By ...") suggest adding one. Do not include AI attribution, pairing trailers, or bot disclaimers.
 - **No implementation narration**: The diff already shows the line-by-line mechanics. The commit message explains the motivation, context, and intent.
 - **Explain "how" only when non-obvious**: Mention mechanics only if the approach is surprising, non-intuitive, works around an external quirk, or has subtle implications.
 - **Omit body if unnecessary**: For straightforward, self-explanatory changes, a single imperative subject line is sufficient. Do not add body padding or boilerplate.

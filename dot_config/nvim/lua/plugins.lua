@@ -343,7 +343,6 @@ return require("lazy").setup({
   { 'zerowidth/vim-copy-as-rtf', cond = function() return vim.fn.has('mac') end , commit = "ad90899d8a4178319252dc24c2671b26dae520d7"},
 
   -- Markdown preview
-  { 'davinche/godown-vim',       ft = { 'markdown' }, branch = "master" , commit = "60c019e45283b3713075c829c5dbe2549c1521e1"},
   {
     'MeanderingProgrammer/render-markdown.nvim',
     branch = "main",

@@ -121,3 +121,5 @@ else
   alias yubisocket='export SSH_AUTH_SOCK="/run/user/1000/yubikey-agent/yubikey-agent.sock"'
 fi
 alias sshfingerprints='for k in *pub; do ssh-keygen -lf "$k"; done | tee fingerprints'
+
+alias p='realpath'
