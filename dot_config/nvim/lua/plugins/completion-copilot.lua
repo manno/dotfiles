@@ -5,7 +5,7 @@ return {
   -- Autocompletion
   {
     "zbirenbaum/copilot.lua",
-    commit = "3ff6dea04cb514b4031430c5c7c9ab17c6f89e17",
+    commit = "7eb62241188f9145a7e39fe8d1624c8c68c5bcda",
     cmd = "Copilot",
     event = "InsertEnter",
     opts = {

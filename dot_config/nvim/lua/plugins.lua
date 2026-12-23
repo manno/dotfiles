@@ -20,7 +20,7 @@ vim.opt.rtp:prepend(lazypath)
 return require("lazy").setup({
   {
     'nvim-treesitter/nvim-treesitter',
-    commit = "d3b72927d068ca6d30a7e2abf2eea660a14414a9",
+    commit = "0ea9b65612c28ea189430686c57c37df9b0b9551",
     branch = 'main',
     build = ':TSUpdate',
     lazy = false,
@@ -135,7 +135,7 @@ return require("lazy").setup({
   {
     'folke/tokyonight.nvim',
     branch = "main",
-    commit = "d8e9ca64c0b8e574051f14bf1486ecd12b81de89",
+    commit = "590951094a8f0b422b17c45788500fd719de86aa",
     priority = 1000,
     -- on_colors = function(c)
     --   c.border = c.blue0
@@ -174,7 +174,7 @@ return require("lazy").setup({
   {
     'nvim-mini/mini.nvim',
     branch = "main",
-    commit = "41f859362ec0a777e7510cb9e9540c1baa3b171a",
+    commit = "0ba9b9911720938f22d7c0bbdd6fd116888f6ddd",
     version = false,
     config = function()
       require('mini.surround').setup()
@@ -185,7 +185,7 @@ return require("lazy").setup({
   {
     "folke/snacks.nvim",
     branch = "main",
-    commit = "882c996cf28183f4d63640de0b4c02ec886d01f2",
+    commit = "c3c86b1f7bd0b5da81f04d6a36b137ae50f2f44e",
     priority = 1000,
     lazy = false,
     opts = {
@@ -359,7 +359,7 @@ return require("lazy").setup({
   {
     'lewis6991/gitsigns.nvim', config = function() require('gitsigns').setup() end,
     branch = "main",
-    commit = "3a807e2df9b8cf65997d49d41842d6229b484eed",
+    commit = "af9d944f1975414b5642cc189fb80af65f04d547",
   },
   {
     "sindrets/diffview.nvim",
@@ -397,7 +397,7 @@ return require("lazy").setup({
   vim.env.NVIM_ASSISTANCE == "true" and { import = "plugins/assistance" } or {},
   {
     'neovim/nvim-lspconfig',
-    commit = "4648fd8ba5c678d7e2db75ae44ffac269bb589d8",
+    commit = "f196f193519c804a86a0bf84d31663c3e80f6625",
     dependencies = { 'saghen/blink.cmp' },
   },
 
